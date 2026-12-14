@@ -5,10 +5,10 @@
 
 # Min electron supported version
 # See also https://github.com/mifi/lossless-cut/blob/master/CONTRIBUTING.md
-export MACOSX_DEPLOYMENT_TARGET=12.0
+export MACOSX_DEPLOYMENT_TARGET=13.0
 
 PROGNAME=$(basename "$0")
-FFMPEG_VERSION=9.0.2
+FFMPEG_VERSION=9.1
 CWD=$(pwd)
 PACKAGES="$CWD/packages"
 WORKSPACE="$CWD/workspace"

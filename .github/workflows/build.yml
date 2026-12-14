@@ -33,7 +33,10 @@ jobs:
       - name: Install deps
         run: |
           # dav1d needs meson and ninja along with nasm to be built
-          brew install nasm yasm python-setuptools meson
+          brew install nasm yasm
+          # Homebrew no longer has bottles for Intel macOS, so its meson would build ~9 dependencies (cmake, python...) from source
+          python3 -m pip install --break-system-packages --disable-pip-version-check --quiet meson ninja
+          echo "$(python3 -c 'import sysconfig; print(sysconfig.get_path("scripts"))')" >> "$GITHUB_PATH"
 
 # Useful for debugging:
 #      - name: Setup tmate session
@@ -44,6 +47,8 @@ jobs:
 
       - name: Build ffmpeg
         run: |
+          # build-ffmpeg silently skips dav1d without them
+          meson --version && ninja --version
           while sleep 300; do echo "=====[ $SECONDS seconds still running ]====="; done &
           ./build-ffmpeg --build
           kill %1
